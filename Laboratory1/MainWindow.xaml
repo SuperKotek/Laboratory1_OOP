@@ -1,0 +1,97 @@
+﻿<Window x:Class="Laboratory1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2003/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2003/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Laboratory1.ViewModels" 
+        mc:Ignorable="d"
+        Title="Лабораторная работа №1 - Привязки данных" Height="500" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.DataContext>
+        <vm:MainViewModel />
+    </Window.DataContext>
+
+    <Grid Background="#F5F5F5">
+        <TabControl TabStripPlacement="Left" Margin="10" Background="White">
+
+            <TabItem Header="Привязка по умолчанию">
+                <StackPanel Padding="20">
+                    <TextBlock Text="Демонстрация Default Binding" FontSize="18" Margin="0,0,0,10"/>
+                    <TextBlock Text="В TextBox по умолчанию это TwoWay (при потере фокуса):" Margin="0,5"/>
+                    <TextBox Text="{Binding TextData}" Background="#F9F9F9" Padding="5"/>
+                    <TextBlock Text="В TextBlock по умолчанию это OneWay:" Margin="0,15,0,5"/>
+                    <Border Background="#E3F2FD" Padding="10">
+                        <TextBlock Text="{Binding TextData}" Foreground="#1976D2" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Двухсторонняя привязка">
+                <StackPanel Padding="20">
+                    <TextBlock Text="Двухсторонняя привязка (Мгновенно)" FontSize="18" Margin="0,0,0,10"/>
+                    <TextBox Text="{Binding TextData, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" 
+                             FontSize="16" Padding="5"/>
+                    <TextBlock Text="Измените текст выше — он обновится во всех вкладках сразу." 
+                               FontStyle="Italic" Margin="0,10" Foreground="Gray"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Одноразовая привязка">
+                <StackPanel Padding="20">
+                    <TextBlock Text="OneTime Binding" FontSize="18" Margin="0,0,0,10"/>
+                    <TextBlock Text="Это значение считывается только при создании окна:" Margin="0,5"/>
+                    <TextBlock Text="{Binding StaticData, Mode=OneTime}" FontSize="20" Foreground="DarkGreen"/>
+                    <Button Content="Обновить текст в VM (UI не изменится)" Margin="0,20" Padding="10"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Односторонние привязки">
+                <StackPanel Padding="20">
+                    <TextBlock Text="Прямая привязка к элементу (Slider -> ProgressBar)" FontWeight="Bold"/>
+                    <Slider x:Name="UIElementSource" Minimum="0" Maximum="100" Value="50" Margin="0,10"/>
+                    <ProgressBar Value="{Binding ElementName=UIElementSource, Path=Value}" Height="25"/>
+
+                    <TextBlock Text="Привязка OneWayToSource (Слайдер -> ViewModel)" FontWeight="Bold" Margin="0,30,0,10"/>
+                    <Slider Minimum="0" Maximum="100" Value="{Binding SliderValue, Mode=OneWayToSource}"/>
+                    <TextBlock Text="{Binding SliderValue, StringFormat='Значение в модели: {0:F0}'}" Foreground="Blue"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Триггеры">
+                <StackPanel Padding="20">
+                    <CheckBox x:Name="ConditionCheck" Content="Переключить состояние модели (DataTrigger)" 
+                              IsChecked="{Binding IsWarning}" Margin="0,10"/>
+
+                    <Button Content="ИНТЕРАКТИВНАЯ КНОПКА" Height="60" Margin="0,20">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="#4CAF50"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="5">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#45a049"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                    </Trigger>
+                                    <DataTrigger Binding="{Binding IsWarning}" Value="True">
+                                        <Setter Property="Background" Value="#F44336"/>
+                                        <Setter Property="Content" Value="ВНИМАНИЕ: АКТИВИРОВАНО"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
