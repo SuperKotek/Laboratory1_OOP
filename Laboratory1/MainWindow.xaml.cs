@@ -1,4 +1,4 @@
-﻿using Laboratory1.ViewModels;
+﻿using Laboratory1;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,6 +22,15 @@ namespace Laboratory1
             InitializeComponent();
 
             this.DataContext = new MainViewModel();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            // Находим нашу ViewModel из DataContext и меняем данные
+            if (this.DataContext is MainViewModel vm)
+            {
+                vm.TextData = "Данные изменены через код!";
+            }
         }
     }
 }
