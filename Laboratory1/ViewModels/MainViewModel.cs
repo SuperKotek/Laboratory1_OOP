@@ -3,31 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 
 namespace Laboratory1
 {
-    public class MainViewModel : ViewModel
+    public partial class MainViewModel : ObservableObject
     {
-        private string _textData = "Начальное значение";
-        public string TextData
-        {
-            get => _textData;
-            set
-            {
-                _textData = value;
-                OnPropertyChanged();
-            }
-        }
+        // Библиотека сама создаст свойство TextData (с большой буквы)
+        [ObservableProperty]
+        private string _textData = "Работаем через CommunityToolkit!";
 
+        [ObservableProperty]
         private double _sliderValue = 50;
-        public double SliderValue
+
+        // Вместо создания обработчиков в Code-behind, лучше использовать команды
+        [RelayCommand]
+        private void ChangeData()
         {
-            get => _sliderValue;
-            set
-            {
-                _sliderValue = value;
-                OnPropertyChanged();
-            }
+            TextData = "Данные изменены через команду Toolkit!";
         }
     }
 }
